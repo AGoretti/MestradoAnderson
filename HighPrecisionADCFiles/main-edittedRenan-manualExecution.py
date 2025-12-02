@@ -23,11 +23,11 @@ def processSessionData():
     sample_folders = ["Sample 1", "Sample 2", "Sample 3"]
     
     pi = np.pi
-    di = 16.75  # Internal diameter [mm]
-    mt = 4.1  # Mass on the top [g]
-    L = 350  # Free span length of the beam [mm]
-    mb = 188.3707865  # Mass of the free span of mix beam [g]
-    m = (33 * mb / 140) + mt  # Equivalent mass on the top [g]
+    di = 960  # Internal diameter [mm]
+    mt = 0  # Mass on the top [g]
+    L = 1050  # Free span length of the beam [mm]
+    mb = 906  # Mass of the free span of mix beam [g]
+    m = (0 * mb / 140) + mt  # Equivalent mass on the top [g]
     EI_mold = 15.241350523651628  # Mold stiffness [Pa.m^4]
     I_cement = ((pi * (di**4)) / 64) / (10**12)  # Moment of inertia [m^4]
     
@@ -162,9 +162,9 @@ try:
         #--------------------------------------------------------------------------------
         
         
-        GPIO.output(13,0)
+        GPIO.output(6,0)
         time.sleep(0.02)
-        GPIO.output(13,1)
+        GPIO.output(6,1)
         #time.sleep(0.05)
         
         t_end = time.time() + DURATION # Sampling Duration
@@ -199,9 +199,9 @@ try:
         
         #-----------------------------------------------------------------------------------------
         
-        GPIO.output(19,0)
+        GPIO.output(6,0)
         time.sleep(0.02)
-        GPIO.output(19,1)
+        GPIO.output(6,1)
         #time.sleep(0.05)
         
         t_end = time.time() + DURATION # Sampling Duration
