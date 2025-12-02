@@ -24,10 +24,8 @@ def processSessionData():
     
     pi = np.pi
     di = 960  # Internal diameter [mm]
-    mt = 0  # Mass on the top [g]
     L = 1050  # Free span length of the beam [mm]
-    mb = 906  # Mass of the free span of mix beam [g]
-    m = (0 * mt / 140) + mb  # Equivalent mass on the top [g]
+    m = 906  # Mass of the free span of mix beam [g]
     EI_mold = 15.241350523651628  # Mold stiffness [Pa.m^4]
     I_cement = ((pi * (di**4)) / 64) / (10**12)  # Moment of inertia [m^4]
     
@@ -140,6 +138,17 @@ try:
             a1= (v1-1.65)/0.3
             
             list1.append(a1)
+
+            v2=ADC.ADS1256_GetChannalValue(6)*5.0/0x7fffff
+            a2= (v2-1.65)/0.3
+            
+            list2.append(a2)
+
+            v3=ADC.ADS1256_GetChannalValue(5)*5.0/0x7fffff
+            a3= (v3-1.65)/0.3
+            
+            list3.append(a3)
+            
                 
         filename = time.strftime("%Y-%m-%d-%H-%M-%S")
         with open("Sample 1/"+filename+"-Captura_"+str(i),"w") as file: #inserir nome do arquivo no primeiro argumento        
@@ -156,29 +165,7 @@ try:
         
             for item in list1:
                 file.write("%s\n" % item)
-                
-        time.sleep(1)
-        
-        #--------------------------------------------------------------------------------
-        
-        
-        GPIO.output(6,0)
-        time.sleep(0.02)
-        GPIO.output(6,1)
-        #time.sleep(0.05)
-        
-        t_end = time.time() + DURATION # Sampling Duration
-        
-        print("Starting sample 2...")
-    
-        while time.time() < t_end:
-        
-            v2=ADC.ADS1256_GetChannalValue(6)*5.0/0x7fffff
-            a2= (v2-1.65)/0.3
-            
-            list2.append(a2)
-            
-            
+
         filename = time.strftime("%Y-%m-%d-%H-%M-%S")
         with open("Sample 2/"+filename+"-Captura_"+str(i),"w") as file: #inserir nome do arquivo no primeiro argumento        
             file.write("This is file number "+str(i)+"\n")
@@ -194,28 +181,7 @@ try:
         
             for item in list2:
                 file.write("%s\n" % item)
-                
-        time.sleep(1)
-        
-        #-----------------------------------------------------------------------------------------
-        
-        GPIO.output(6,0)
-        time.sleep(0.02)
-        GPIO.output(6,1)
-        #time.sleep(0.05)
-        
-        t_end = time.time() + DURATION # Sampling Duration
-        
-        print("Starting sample 3...")
-    
-        while time.time() < t_end:
-        
-            v3=ADC.ADS1256_GetChannalValue(5)*5.0/0x7fffff
-            a3= (v3-1.65)/0.3
-            
-            list3.append(a3)
-            
-            
+
         filename = time.strftime("%Y-%m-%d-%H-%M-%S")
         with open("Sample 3/"+filename+"-Captura_"+str(i),"w") as file: #inserir nome do arquivo no primeiro argumento        
             file.write("This is file number "+str(i)+"\n")
@@ -231,6 +197,12 @@ try:
         
             for item in list3:
                 file.write("%s\n" % item)
+        
+                
+        time.sleep(1)
+        
+        #--------------------------------------------------------------------------------
+      
         
         sleepDuration=300
         
