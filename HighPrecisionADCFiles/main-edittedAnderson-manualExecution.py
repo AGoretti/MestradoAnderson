@@ -63,7 +63,7 @@ def processSessionData():
         max_S = max(Sp_limits)
         fn = fp_limits[Sp_limits.index(max_S)]
         
-        EI_composite = ((2 * pi * fn) ** 2) * m * (L ** 3) / 3 / (10 ** 12)
+        EI_composite = (4/3)*(pi**2)*(fn**2)*(L**3)*m
         EI_cement = EI_composite - EI_mold
         E_cement = EI_cement / I_cement / (10 ** 9)
         
